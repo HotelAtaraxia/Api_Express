@@ -8,12 +8,48 @@ import {
   validateRoomUpdate
 } from '../middlewares/validateRoom.middleware';
 
+import { authenticate, authorize } from '../middlewares/auth.middleware';
+
 const router = Router();
 
-router.post('/', validateRoomPayload, RoomController.createRoom);
-router.get('/', validateRoomQuery, RoomController.getAllRooms);
-router.get('/:id', validateRoomIdParameter, RoomController.getRoomById);
-router.patch('/:id', validateRoomIdParameter, validateRoomUpdate, RoomController.updateRoom);
-router.patch('/:id/status', validateRoomIdParameter, validateRoomStatus, RoomController.setRoomStatus);
+// Todas las rutas requieren autenticación.
+router.use(authenticate);
+
+router.get(
+  '/',
+  authorize('ADMIN', 'GUARDA', 'INSTRUCTOR'),
+  validateRoomQuery,
+  RoomController.getAllRooms
+);
+
+router.get(
+  '/:id',
+  authorize('ADMIN', 'GUARDA', 'INSTRUCTOR'),
+  validateRoomIdParameter,
+  RoomController.getRoomById
+);
+
+router.post(
+  '/',
+  authorize('ADMIN'),
+  validateRoomPayload,
+  RoomController.createRoom
+);
+
+router.patch(
+  '/:id',
+  authorize('ADMIN'),
+  validateRoomIdParameter,
+  validateRoomUpdate,
+  RoomController.updateRoom
+);
+
+router.patch(
+  '/:id/status',
+  authorize('ADMIN'),
+  validateRoomIdParameter,
+  validateRoomStatus,
+  RoomController.setRoomStatus
+);
 
 export default router;
