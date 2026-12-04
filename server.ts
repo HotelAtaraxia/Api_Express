@@ -24,7 +24,7 @@ const startServer = async (): Promise<void> => {
   });
 
   server.once('error', (error: NodeJS.ErrnoException): void => {
-    console.error('No se pudo abrir el puerto HTTP:', error.code ?? error.name);
+    console.error('No se pudo abrir el puerto HTTP:', error.code ?? error.name, error);
     process.exitCode = 1;
     void prisma.$disconnect().catch((disconnectError: unknown): void => {
       console.error('Error al cerrar la conexión de Prisma:', disconnectError);
@@ -56,7 +56,8 @@ const startServer = async (): Promise<void> => {
 void startServer().catch((error: unknown): void => {
   console.error(
     'No se pudo iniciar ControlLabs o conectar con PostgreSQL. Revisa PGHOST, PGPORT, PGDATABASE, PGUSER, PGPASSWORD y la disponibilidad del servidor.',
-    describeStartupError(error)
+    describeStartupError(error),
+    error
   );
   process.exitCode = 1;
   void prisma.$disconnect().catch((disconnectError: unknown): void => {
