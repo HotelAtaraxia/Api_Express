@@ -1,3 +1,4 @@
+import bcrypt from 'bcryptjs';
 import { Paginated } from '../dtos/pagination.dto';
 import {
   esRolUsuario,
@@ -16,8 +17,12 @@ export class UserService {
     if (!esRolUsuario(input.rol)) {
       throw new DomainError('VALIDATION_ERROR', 'El rol del usuario no es válido.');
     }
+
+    const passwordHash = await bcrypt.hash(input.password, 10);
+
     return this.userRepository.create({
       ...input,
+      passwordHash,
       email: normalizarEmail(input.email),
       rol: input.rol
     });

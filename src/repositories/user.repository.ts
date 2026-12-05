@@ -19,7 +19,7 @@ export interface UserFilters extends PaginationQuery {
 }
 
 export interface UserRepository {
-  create(input: ICreateUserDTO): Promise<User>;
+  create(input: ICreateUserDTO & { passwordHash: string }): Promise<User>;
   findAll(filters?: UserFilters): Promise<Paginated<User>>;
   findById(id: string): Promise<User | null>;
   findByEmail(email: string): Promise<AuthUser | null>;

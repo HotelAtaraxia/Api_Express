@@ -1,3 +1,4 @@
+
 import { PaginationQuery } from './pagination.dto';
 import type { UserRole } from '../models/user.model';
 
@@ -8,6 +9,7 @@ export interface ICreateUserDTO {
   email: string;
   nombre: string;
   rol: UserRole;
+  password: string;
   activo?: boolean;
 }
 

@@ -25,14 +25,17 @@ const aDominio = (usuario: PrismaUser): User => ({
 export class PrismaUserRepository implements UserRepository {
   constructor(private readonly database: PrismaClient) {}
 
-  public async create(input: ICreateUserDTO): Promise<User> {
+  public async create(
+    input: ICreateUserDTO & { passwordHash: string }
+  ): Promise<User> {
     try {
       const usuario = await this.database.user.create({
         data: {
           email: input.email,
           nombre: input.nombre,
           rol: input.rol,
-          activo: input.activo ?? true
+          activo: input.activo ?? true,
+          passwordHash: input.passwordHash
         }
       });
       return aDominio(usuario);

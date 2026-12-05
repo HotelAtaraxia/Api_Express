@@ -19,14 +19,19 @@ export const validateUserPayload = (
   const body: unknown = req.body;
   const valido =
     esObjeto(body) &&
-    camposPermitidos(body, ['email', 'nombre', 'rol', 'activo']) &&
+    camposPermitidos(body, ['email', 'nombre', 'rol', 'password', 'activo']) &&
     esTextoNoVacio(body.email) &&
     esTextoNoVacio(body.nombre) &&
+    esTextoNoVacio(body.password) &&
+    body.password.length >= 8 &&
     esRolUsuario(body.rol) &&
     (body.activo === undefined || esBooleano(body.activo));
 
   if (!valido) {
-    responderErrorValidacion(res, 'Datos del usuario inválidos.');
+    responderErrorValidacion(
+      res,
+      'Datos del usuario inválidos. La contraseña debe tener al menos 8 caracteres.'
+    );
     return;
   }
   next();
